@@ -39,7 +39,7 @@ h2{font-size:21px;margin:34px 0 12px;color:var(--chalk)}
 .deck strong{font-size:17px;font-weight:600}
 .deck .n{color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}
 .bar{grid-column:1/-1;height:6px;background:rgba(0,0,0,.28);border-radius:6px;overflow:hidden}
-.bar i{display:block;height:100%;min-width:0;background:linear-gradient(90deg,#6fa47c,var(--ok));border-radius:6px}
+.bar i{display:block;height:100%;min-width:0;background:var(--ok);border-radius:6px}
 .plan{list-style:none;margin:0;padding:0}
 .plan li{margin:0}
 .plan label{display:flex;gap:14px;align-items:flex-start;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer}
@@ -57,7 +57,7 @@ h2{font-size:21px;margin:34px 0 12px;color:var(--chalk)}
 .x{background:none;border:0;font-size:28px;line-height:1;padding:6px 8px 8px;color:var(--dim);border-radius:10px}
 .x:hover{color:var(--chalk)}
 .prog{flex:1;height:14px;background:rgba(0,0,0,.3);border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--edge)}
-.prog i{display:block;height:100%;background:linear-gradient(90deg,#6fa47c,var(--ok));border-radius:10px;transition:width .35s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 3px 0 rgba(255,255,255,.18)}
+.prog i{display:block;height:100%;background:var(--ok);border-radius:10px;transition:width .35s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 3px 0 rgba(255,255,255,.18)}
 .meta{font-size:13px;color:var(--dim);margin-bottom:8px}
 .stem{font-size:19px;line-height:1.5;margin:0 0 18px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--chalk)}
 details.ctx{border-radius:14px;padding:12px 14px;margin:0 0 16px;font-size:15px}
@@ -134,7 +134,6 @@ details.ctx summary{cursor:pointer;color:var(--warm);font-weight:600;font-size:1
 <script>
 const EXAM = new Date("2026-12-14T15:00:00+05:30");
 const app = document.getElementById("app");
-const byId = Object.fromEntries(Q.map(q => [q.id, q]));
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const today = () => new Date().toLocaleDateString("en-CA", {timeZone: "Asia/Kolkata"});
 let player = localStorage.getItem("net.player");
@@ -201,7 +200,7 @@ const PLAN = [
   ["Sun 13 Dec, tonight", [
     ["n1", "Now", "One lesson of My Dec 2025 misses"],
     ["n2", "", "Cram sheet, section 1: exam-hall rules"],
-    ["n3", "", "Bag: admit card printed on A4 with the undertaking filled, one passport photo (same as uploaded), original photo ID, OBC-NCL certificate copy, water in a transparent bottle"],
+    ["n3", "", "Bag: admit card printed on A4 with the undertaking filled, one passport photo (same as uploaded), original photo ID, category certificate copy, water in a transparent bottle"],
     ["n4", "By 11:30 PM", "Sleep. No phone in bed."],
   ]],
   ["Mon 14 Dec, morning", [
@@ -277,7 +276,7 @@ function start(id) {
   const items = pick(id);
   if (!items.length) { alertBox("Nothing here yet. Answer a few questions in other decks first."); return; }
   L = {deck: id, items, i: 0, total: items.length, right: 0, xp: 0, retry: new Set()};
-  location.hash = "lesson";
+  if (location.hash === "#lesson") { window.scrollTo(0, 0); lesson(); } else location.hash = "lesson";
 }
 
 function alertBox(msg) {
