@@ -318,7 +318,7 @@ function explain(q) {
   const extras = q.x.map(([k, v]) => `<p><span class="lab">${esc(k)}:</span> ${esc(k === "Remember" ? v.split(" | ").join(" / ") : v)}</p>`).join("");
   const mine = player === "arun" && q.m && q.y ? `<p><span class="lab">Dec 2025, you chose:</span> ${esc(q.y)}</p>` : "";
   const topic = q.t.replace(/^(comprehension|reading comprehension|data interpretation|passage)\b.*$/i, "").replace(/[:,]/g, " ").trim();
-  const learn = topic ? `<p><a class="learn" href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(topic)}" target="_blank" rel="noopener">Learn the concept: ${esc(q.t)}</a></p>` : "";
+  const learn = topic ? `<p><a class="learn" href="https://www.google.com/search?udm=50&q=${encodeURIComponent(topic + " explained simply with an example for UGC NET")}" target="_blank" rel="noopener">Explain simply: ${esc(q.t)}</a></p>` : "";
   return `<p><span class="lab">Answer:</span> ${esc(q.o ? q.a + ". " + q.o[q.a - 1] : q.at)}</p>${mine}<p><span class="lab">Why:</span> ${esc(q.w)}</p>${extras}${learn}`;
 }
 
