@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14201a">
+<title>NET CS Drill</title>
+<style>
+:root{--bg:#14201a;--panel:#1b2a22;--panel2:#22342a;--ink:#ecebe4;--dim:#9fb0a5;--line:#2e4337;--ok:#8fc29b;--okbg:#1f3a29;--bad:#e3967c;--badbg:#3d2620;--chalk:#f4f1e6;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100dvh}
+button{font:inherit;color:inherit;cursor:pointer}
+main{max-width:680px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.2;margin:0}
+h1{font-size:clamp(28px,8vw,40px)}
+h2{font-size:22px;margin:28px 0 10px}
+.dim{color:var(--dim)}
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:12px}
+.top a,.link{color:var(--dim);background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.stat{background:var(--panel);border-radius:14px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-family:var(--serif);font-size:24px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--dim)}
+.who{display:grid;gap:12px;margin-top:32px}
+.big{display:block;width:100%;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:18px 20px;font-size:20px;font-family:var(--serif);font-weight:700}
+.big small{display:block;font:14px/1.4 system-ui,sans-serif;color:var(--dim);font-weight:400;margin-top:4px}
+.big:hover,.big:focus-visible{border-color:var(--dim)}
+.deck{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;width:100%;text-align:left;background:var(--panel);border:2px solid transparent;border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.deck:hover,.deck:focus-visible{border-color:var(--line)}
+.deck strong{font-size:17px}
+.deck .n{color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}
+.bar{grid-column:1/-1;height:8px;background:var(--bg);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:8px}
+.when{background:var(--panel);border-radius:16px;padding:14px 16px;margin:12px 0}
+.when b{font-family:var(--serif);font-size:20px}
+.plan{list-style:none;margin:0;padding:0}
+.plan li{margin:0}
+.plan label{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line)}
+.plan input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ok);flex:none}
+.plan .t{font-variant-numeric:tabular-nums;color:var(--dim);font-size:14px;display:block}
+.plan input:checked+span{color:var(--dim);text-decoration:line-through;text-decoration-color:var(--dim)}
+.plan h3{font-size:17px;margin:16px 0 4px}
+.tally{display:flex;flex-wrap:wrap;gap:6px 10px;min-height:30px;margin:6px 0 0}
+.tally svg{width:34px;height:30px}
+.tally path{stroke:var(--chalk);stroke-width:2.4;stroke-linecap:round;fill:none;opacity:.85}
+.lesson-top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.x{background:none;border:0;font-size:26px;line-height:1;padding:6px 8px;color:var(--dim)}
+.prog{flex:1;height:14px;background:var(--panel);border-radius:10px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);border-radius:10px;transition:width .3s ease-out}
+.meta{font-size:13px;color:var(--dim);margin-bottom:6px}
+.stem{font-size:18px;margin:0 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+details.ctx{background:var(--panel);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:15px}
+details.ctx summary{cursor:pointer;color:var(--dim)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--panel);border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:12px 14px;min-height:52px;overflow-wrap:anywhere}
+.opt .k{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--dim)}
+.opt[aria-pressed=true]{border-color:var(--chalk)}
+.opt[aria-pressed=true] .k{border-color:var(--chalk);color:var(--chalk)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.foot{position:sticky;bottom:0;padding:14px 0 calc(10px + env(safe-area-inset-bottom));background:var(--bg);margin-top:18px}
+.go{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-weight:700;font-size:17px;background:var(--chalk);color:#14201a;border-bottom:4px solid #b9b4a2}
+.go:disabled{background:var(--panel2);color:var(--dim);border-bottom-color:var(--panel);cursor:default}
+.go.okb{background:var(--ok);border-bottom-color:#5f8f6a}
+.go.badb{background:var(--bad);border-bottom-color:#a8634d}
+.fb{border-radius:16px;padding:14px 16px;margin-top:16px}
+.fb.ok{background:var(--okbg)}
+.fb.bad{background:var(--badbg)}
+.fb h3{font-size:20px;margin-bottom:6px}
+.fb.ok h3{color:var(--ok)}
+.fb.bad h3{color:var(--bad)}
+.fb p{margin:6px 0;overflow-wrap:anywhere}
+.fb .lab{font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.done{text-align:center;padding-top:40px}
+.done b{font-family:var(--serif);font-size:56px;display:block}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.filters input,.filters select{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0;width:100%}
+.filters input[type=search]{grid-column:1/-1}
+.filters label.chk{display:flex;gap:8px;align-items:center;grid-column:1/-1;color:var(--dim)}
+.item{background:var(--panel);border-radius:14px;padding:14px 16px;margin-bottom:12px;content-visibility:auto;contain-intrinsic-size:auto 260px}
+.item ol{margin:8px 0;padding-left:26px}
+.item li{margin:2px 0;overflow-wrap:anywhere}
+.item li.ans{color:var(--ok);font-weight:700}
+.item details{margin-top:6px}
+.item summary{cursor:pointer;color:var(--dim)}
+.flag{color:var(--bad);font-size:13px}
+.cram{overflow-wrap:anywhere}
+.cram h1{font-size:26px}
+.cram h2{font-size:21px}
+.cram h3{font-size:17px;margin:20px 0 8px}
+.tw{overflow-x:auto;margin:8px 0;-webkit-overflow-scrolling:touch}
+.cram table{border-collapse:collapse;font-size:14px;min-width:100%}
+.cram td,.cram th{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+.cram th{background:var(--panel)}
+.cram td{min-width:110px}
+.cram code{font-size:13px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:#fff;color:#000}.top,.filters,.more,#printb{display:none}.item{background:none;border:1px solid #999;break-inside:avoid}.item li.ans{color:#000;text-decoration:underline}details>*{display:block}.dim,.meta{color:#444}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="data.js"></script>
+<script>
+const EXAM = new Date("2026-12-14T15:00:00+05:30");
+const app = document.getElementById("app");
+const byId = Object.fromEntries(Q.map(q => [q.id, q]));
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const today = () => new Date().toLocaleDateString("en-CA", {timeZone: "Asia/Kolkata"});
+let player = localStorage.getItem("net.player");
+let S = load();
+
+function load() {
+  if (!player) return null;
+  const base = {xp: 0, days: {}, seen: {}, plan: {}};
+  try { return Object.assign(base, JSON.parse(localStorage.getItem("net.s." + player) || "{}")); } catch { return base; }
+}
+function save() { localStorage.setItem("net.s." + player, JSON.stringify(S)); }
+
+function streak() {
+  let n = 0, d = new Date();
+  const key = x => x.toLocaleDateString("en-CA", {timeZone: "Asia/Kolkata"});
+  if (!S.days[key(d)]) d.setDate(d.getDate() - 1);
+  while (S.days[key(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+const DECKS = {
+  miss: {name: "My 81 Dec 2025 misses", f: q => q.m},
+  ar: {name: "Assertion-Reason", f: q => q.g.includes("ar")},
+  se: {name: "Software Engineering", f: q => q.g.includes("se")},
+  he: {name: "Higher Education", f: q => q.g.includes("he")},
+  env: {name: "People, Development, Environment", f: q => q.g.includes("env")},
+  case: {name: "Paper 2 caselets", f: q => q.g.includes("case")},
+  p1: {name: "Paper 1, all papers", f: q => q.s === "P1"},
+  p2: {name: "Paper 2, all papers", f: q => q.s === "P2"},
+  mist: {name: "Mistakes made here", f: q => S.seen[q.id] && S.seen[q.id].l === 0},
+};
+PAPERS.forEach(p => DECKS["paper:" + p] = {name: p + (p === "Aug 2024" ? " (Mock B)" : "") + (KEYED.includes(p) ? "" : ", no official key"), f: q => q.p === p});
+
+const pool = id => Q.filter(q => q.k && DECKS[id].f(q));
+const mastered = qs => qs.filter(q => S.seen[q.id] && S.seen[q.id].l === 1).length;
+
+function deckRow(id) {
+  const qs = pool(id), m = mastered(qs);
+  if (!qs.length && id !== "mist") return "";
+  const pct = qs.length ? Math.round(100 * m / qs.length) : 0;
+  return `<button class="deck" data-deck="${id}"><strong>${esc(DECKS[id].name)}</strong><span class="n">${m}/${qs.length}</span><span class="bar"><i style="width:${pct}%"></i></span></button>`;
+}
+
+function tally(n) {
+  const groups = [];
+  for (let i = 0; i < Math.min(n, 200); i += 5) {
+    const k = Math.min(5, n - i);
+    let d = "";
+    for (let j = 0; j < Math.min(k, 4); j++) d += `M${5 + j * 7} 4 L${4 + j * 7} 26 `;
+    if (k === 5) d += "M1 22 L31 7";
+    groups.push(`<svg viewBox="0 0 34 30" aria-hidden="true"><path d="${d}"/></svg>`);
+  }
+  return groups.join("");
+}
+
+function countdown() {
+  const ms = EXAM - Date.now();
+  if (ms <= 0) return "Exam has started. You have got this.";
+  const h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+  return `<b>${h} h ${m} min</b> to the exam`;
+}
+
+const PLAN = [
+  ["Sun 13 Dec, tonight", [
+    ["n1", "Now", "One lesson of My 81 Dec 2025 misses"],
+    ["n2", "", "Cram sheet, section 1: exam-hall rules"],
+    ["n3", "", "Bag: admit card printed on A4 with the undertaking filled, one passport photo (same as uploaded), original photo ID, OBC-NCL certificate copy, water in a transparent bottle"],
+    ["n4", "By 11:30 PM", "Sleep. No phone in bed."],
+  ]],
+  ["Mon 14 Dec, morning", [
+    ["m1", "8:00", "One lesson each: Assertion-Reason, Higher Education, Environment"],
+    ["m2", "9:00", "One lesson: Paper 2 caselets. Then one lesson: Software Engineering"],
+    ["m3", "10:00", "Cram sheet: Paper 1 units 9 and 10, then Paper 2 U6 and U2"],
+    ["m4", "10:45", "Mistakes made here: one last pass"],
+    ["m5", "11:00", "Stop. No new topics. Eat, then leave"],
+    ["m6", "1:00 PM", "Be at the centre. Gate closes 2:30 PM. Watch and phone are not allowed"],
+  ]],
+  ["In the hall, 3 to 6 PM", [
+    ["h1", "3:00", "Paper 2 caselets first (Q91 to 100 last time cost 18 marks)"],
+    ["h2", "3:15", "Rest of Paper 2"],
+    ["h3", "4:30", "Paper 1"],
+    ["h4", "5:15", "Second pass on marked questions"],
+    ["h5", "5:45", "Blank check, both sections. Answer all 150: no negative marking"],
+    ["h6", "", "Assertion-Reason: A false is 4, R false is 3, unsure between 1 and 2 pick 1. Never default to 2"],
+  ]],
+];
+
+function home() {
+  if (!player) return who();
+  const d = S.days[today()] || {a: 0, c: 0};
+  const tot = Object.values(S.days).reduce((a, x) => [a[0] + x.a, a[1] + x.c], [0, 0]);
+  const acc = tot[0] ? Math.round(100 * tot[1] / tot[0]) + "%" : "-";
+  const isArun = player === "arun";
+  const planHtml = PLAN.map(([h, items]) => `<h3>${h}</h3><ul class="plan">${items.map(([id, t, txt]) =>
+    `<li><label><input type="checkbox" data-plan="${id}" ${S.plan[id] ? "checked" : ""}><span><span class="t">${t}</span>${esc(txt)}</span></label></li>`).join("")}</ul>`).join("");
+  app.innerHTML = `
+  <div class="top"><h1>${isArun ? "Arun" : "Practice"}</h1><button class="link" id="switch">Switch player</button></div>
+  <div class="when"><span id="cd">${countdown()}</span><div class="dim">Mon 14 Dec, Shift II, 3 to 6 PM. Report by 1 PM.</div></div>
+  <div class="stats">
+    <div class="stat"><b>${S.xp}</b><span>XP</span></div>
+    <div class="stat"><b>${streak()}</b><span>day streak</span></div>
+    <div class="stat"><b>${d.a}</b><span>today</span></div>
+    <div class="stat"><b>${acc}</b><span>accuracy</span></div>
+  </div>
+  <div class="tally" aria-label="${d.a} questions answered today">${tally(d.a)}</div>
+  ${isArun ? `<h2>Last-minute plan</h2>${planHtml}<h2>Your weak spots</h2>${["miss", "ar", "case", "he", "env", "se", "mist"].map(deckRow).join("")}` : `<h2>Drills</h2>${["ar", "case", "mist"].map(deckRow).join("")}`}
+  <h2>Read</h2>
+  <button class="deck" data-go="cram"><strong>Cram sheet</strong><span class="n">exam rules, all units</span></button>
+  <button class="deck" data-go="browse"><strong>All 1800 questions with answers</strong><span class="n">search, print</span></button>
+  <h2>By paper</h2>
+  ${["p1", "p2"].map(deckRow).join("")}
+  ${PAPERS.slice().reverse().map(p => deckRow("paper:" + p)).join("")}
+  ${isArun ? "" : `<h2>More topics</h2>${["se", "he", "env"].map(deckRow).join("")}`}`;
+  app.querySelector("#switch").onclick = () => { localStorage.removeItem("net.player"); player = null; who(); };
+  app.querySelectorAll("[data-plan]").forEach(b => b.onchange = () => { S.plan[b.dataset.plan] = b.checked; save(); });
+  app.querySelectorAll("[data-deck]").forEach(b => b.onclick = () => start(b.dataset.deck));
+  app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => location.hash = b.dataset.go);
+}
+
+function who() {
+  app.innerHTML = `<h1 style="margin-top:24px">Who is practising?</h1>
+  <div class="who">
+    <button class="big" data-p="arun">Arun<small>Dec 2025 misses, weak units, plan for tomorrow</small></button>
+    <button class="big" data-p="guest">Someone else<small>All 12 past papers, UGC NET Computer Science</small></button>
+  </div>`;
+  app.querySelectorAll("[data-p]").forEach(b => b.onclick = () => {
+    player = b.dataset.p; localStorage.setItem("net.player", player); S = load(); home();
+  });
+}
+
+let L = null;
+function pick(id) {
+  const qs = pool(id);
+  const rank = q => { const s = S.seen[q.id]; return !s ? 0 : s.l === 0 ? 1 : 2; };
+  const shuffled = qs.map(q => [rank(q), Math.random(), q]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+  return shuffled.slice(0, 10);
+}
+
+function start(id) {
+  const items = pick(id);
+  if (!items.length) { alertBox("Nothing here yet. Answer a few questions in other decks first."); return; }
+  L = {deck: id, items, i: 0, total: items.length, right: 0, xp: 0, retry: new Set()};
+  location.hash = "lesson";
+}
+
+function alertBox(msg) {
+  const old = app.querySelector(".fb.note"); if (old) old.remove();
+  app.insertAdjacentHTML("afterbegin", `<div class="fb bad note" role="status"><p>${esc(msg)}</p></div>`);
+  window.scrollTo(0, 0);
+}
+
+function lesson() {
+  if (!L) { location.hash = ""; return; }
+  if (L.i >= L.items.length) return finish();
+  const q = L.items[L.i], again = L.retry.has(q.id);
+  app.innerHTML = `
+  <div class="lesson-top"><button class="x" id="quit" aria-label="End lesson">&times;</button><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${L.items.length}" aria-valuenow="${L.i}"><i style="width:${100 * L.i / L.items.length}%"></i></div></div>
+  <div class="meta">${esc(q.p)} &middot; ${q.s === "P1" ? "Paper 1" : "Paper 2"} Q${q.n}${q.t ? " &middot; " + esc(q.t) : ""}${again ? " &middot; second try" : ""}${q.f === "medium" ? " &middot; medium confidence" : ""}</div>
+  ${q.c ? `<details class="ctx" open><summary>Shared data</summary>${esc(q.c)}</details>` : ""}
+  <p class="stem">${esc(q.q)}</p>
+  ${q.o ? `<div class="opts">${q.o.map((o, j) => `<button class="opt" data-o="${j + 1}" aria-pressed="false"><span class="k">${j + 1}</span><span>${esc(o)}</span></button>`).join("")}</div>`
+        : `<p class="dim">Options in the source are images or tables. Work it out, then reveal.</p>`}
+  <div id="fb" aria-live="polite"></div>
+  <div class="foot"><button class="go" id="check" ${q.o ? "disabled" : ""}>${q.o ? "Check" : "Show answer"}</button></div>`;
+  let chosen = 0;
+  app.querySelector("#quit").onclick = () => { L = null; location.hash = ""; };
+  const opts = [...app.querySelectorAll(".opt")];
+  const choose = n => { chosen = n; opts.forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.o === n))); app.querySelector("#check").disabled = false; };
+  opts.forEach(b => b.onclick = () => choose(+b.dataset.o));
+  app.querySelector("#check").onclick = () => q.o ? grade(q, chosen) : reveal(q);
+  keys = e => {
+    if (e.target.closest && e.target.closest("input,select,textarea")) return;
+    if (q.o && /^[1-4]$/.test(e.key) && !app.querySelector(".fb")) choose(+e.key);
+    if (e.key === "Enter") { const b = app.querySelector(".foot .go:not(:disabled)"); if (b && document.activeElement?.tagName !== "BUTTON") { e.preventDefault(); b.click(); } }
+  };
+}
+let keys = null;
+document.addEventListener("keydown", e => keys && location.hash === "#lesson" && keys(e));
+
+function explain(q) {
+  const extras = q.x.map(([k, v]) => `<p><span class="lab">${esc(k)}:</span> ${esc(k === "Remember" ? v.split(" | ").join(" / ") : v)}</p>`).join("");
+  const mine = player === "arun" && q.m && q.y ? `<p><span class="lab">Dec 2025, you chose:</span> ${esc(q.y)}</p>` : "";
+  return `<p><span class="lab">Answer:</span> ${esc(q.o ? q.a + ". " + q.o[q.a - 1] : q.at)}</p>${mine}<p><span class="lab">Why:</span> ${esc(q.w)}</p>${extras}`;
+}
+
+function record(q, ok) {
+  const d = S.days[today()] || (S.days[today()] = {a: 0, c: 0});
+  d.a++; if (ok) d.c++;
+  const s = S.seen[q.id] || (S.seen[q.id] = {r: 0, w: 0});
+  ok ? s.r++ : s.w++; s.l = ok ? 1 : 0;
+  if (ok) { const g = L.retry.has(q.id) ? 5 : 10; S.xp += g; L.xp += g; if (!L.retry.has(q.id)) L.right++; }
+  else if (!L.retry.has(q.id)) { L.retry.add(q.id); L.items.push(q); }
+  save();
+}
+
+function feedback(q, ok) {
+  app.querySelector("#fb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}"><h3>${ok ? "Correct" : "Not quite"}</h3>${explain(q)}</div>`;
+  const foot = app.querySelector(".foot");
+  foot.innerHTML = `<button class="go ${ok ? "okb" : "badb"}" id="next">Continue</button>`;
+  foot.querySelector("#next").onclick = () => { L.i++; lesson(); window.scrollTo(0, 0); };
+  foot.querySelector("#next").focus({preventScroll: true});
+}
+
+function grade(q, chosen) {
+  const ok = chosen === q.a;
+  app.querySelectorAll(".opt").forEach(b => { b.disabled = true; const n = +b.dataset.o; if (n === q.a) b.classList.add("right"); else if (n === chosen) b.classList.add("wrong"); });
+  record(q, ok); feedback(q, ok);
+}
+
+function reveal(q) {
+  app.querySelector("#fb").innerHTML = `<div class="fb ok"><h3>Answer</h3>${explain(q)}</div>`;
+  const foot = app.querySelector(".foot");
+  foot.innerHTML = `<div class="two"><button class="go badb" id="no">I missed it</button><button class="go okb" id="yes">I got it</button></div>`;
+  const next = ok => { record(q, ok); L.i++; lesson(); window.scrollTo(0, 0); };
+  foot.querySelector("#no").onclick = () => next(false);
+  foot.querySelector("#yes").onclick = () => next(true);
+}
+
+function finish() {
+  const id = L.deck, pct = Math.round(100 * L.right / L.total);
+  app.innerHTML = `<div class="done"><b>${L.right}/${L.total}</b><p>first-try correct &middot; +${L.xp} XP</p>
+  <p class="dim">${pct >= 80 ? "Strong set." : pct >= 50 ? "Wrong ones are now in Mistakes made here." : "Read the Why on each, then go again."}</p></div>
+  <div class="foot"><div class="two"><button class="go" style="background:var(--panel2);color:var(--ink);border-bottom-color:var(--panel)" id="home">Home</button><button class="go" id="again">Another 10</button></div></div>`;
+  app.querySelector("#home").onclick = () => { L = null; location.hash = ""; };
+  app.querySelector("#again").onclick = () => start(id);
+}
+
+function browse() {
+  const isArun = player === "arun";
+  app.innerHTML = `<div class="top"><button class="link" id="back">Back</button><button class="link" id="printb">Print</button></div>
+  <h1>All questions</h1>
+  <div class="filters">
+    <input type="search" id="fq" placeholder="Search question, answer or topic" aria-label="Search">
+    <select id="fp" aria-label="Paper"><option value="">All papers</option>${PAPERS.slice().reverse().map(p => `<option>${esc(p)}</option>`).join("")}</select>
+    <select id="fs" aria-label="Section"><option value="">Paper 1 and 2</option><option value="P1">Paper 1</option><option value="P2">Paper 2</option></select>
+    ${isArun ? `<label class="chk"><input type="checkbox" id="fm"> Only my Dec 2025 misses</label>` : ""}
+  </div>
+  <p class="dim" id="count"></p><div id="list"></div><button class="go more" id="more" hidden>Show more</button>`;
+  app.querySelector("#back").onclick = () => location.hash = "";
+  app.querySelector("#printb").onclick = () => { shown = Infinity; render(); window.print(); };
+  let rows = [], shown = 0;
+  const list = app.querySelector("#list");
+  const item = q => `<article class="item"><div class="meta">${esc(q.p)} &middot; ${q.s === "P1" ? "Paper 1" : "Paper 2"} Q${q.n}${q.t ? " &middot; " + esc(q.t) : ""}${q.m ? " &middot; Dec 2025 miss" : ""}</div>
+    ${q.f !== "high" || !q.a ? `<div class="flag">${!q.a ? "No safe answer: flawed question" : q.f === "low" ? "Low confidence: treat as doubtful" : "Medium confidence"}</div>` : ""}
+    ${q.c ? `<details><summary>Shared data</summary>${esc(q.c)}</details>` : ""}
+    <p class="stem" style="font-size:16px;margin:6px 0">${esc(q.q)}</p>
+    ${q.o ? `<ol>${q.o.map((o, j) => `<li class="${j + 1 === q.a ? "ans" : ""}">${esc(o)}</li>`).join("")}</ol>` : ""}
+    <details><summary>Answer and why</summary>${explain(q)}</details></article>`;
+  const render = () => { list.innerHTML = rows.slice(0, shown).map(item).join(""); app.querySelector("#more").hidden = shown >= rows.length; };
+  const filter = () => {
+    const t = app.querySelector("#fq").value.trim().toLowerCase(), p = app.querySelector("#fp").value, s = app.querySelector("#fs").value, m = app.querySelector("#fm")?.checked;
+    rows = Q.filter(q => (!p || q.p === p) && (!s || q.s === s) && (!m || q.m) && (!t || (q.q + " " + q.t + " " + (q.o || []).join(" ") + " " + q.w + " " + q.at).toLowerCase().includes(t)));
+    shown = 40; app.querySelector("#count").textContent = rows.length + " questions"; render();
+  };
+  app.querySelector("#more").onclick = () => { shown += 60; render(); };
+  ["fq", "fp", "fs", "fm"].forEach(id => { const el = app.querySelector("#" + id); if (el) el.oninput = filter; });
+  filter();
+}
+
+function cram() {
+  app.innerHTML = `<div class="top"><button class="link" id="back">Back</button></div><div class="cram">${CRAM}</div>`;
+  app.querySelectorAll(".cram table").forEach(t => { const w = document.createElement("div"); w.className = "tw"; t.replaceWith(w); w.append(t); });
+  app.querySelector("#back").onclick = () => location.hash = "";
+}
+
+function route() {
+  window.scrollTo(0, 0);
+  if (!player) return who();
+  const h = location.hash.slice(1);
+  if (h === "lesson") return lesson();
+  if (h === "browse") return browse();
+  if (h === "cram") return cram();
+  L = null; home();
+}
+addEventListener("hashchange", route);
+setInterval(() => { const cd = document.getElementById("cd"); if (cd) cd.innerHTML = countdown(); }, 60000);
+route();
+</script>
+</body>
+</html>
