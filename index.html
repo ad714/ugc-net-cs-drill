@@ -409,7 +409,7 @@ function cram() {
 
 function notes(n) {
   if (!NOTES[n]) {
-    app.innerHTML = `<div class="top"><button class="link" id="back">Back</button></div><h1>Notes</h1><h2></h2>${NOTES.map((x, i) => `<button class="deck" data-n="${i}"><strong>${esc(x.title)}</strong></button>`).join("")}`;
+    app.innerHTML = `<div class="top"><button class="link" id="back">Back</button></div><h1 style="margin-bottom:16px">Notes</h1>${NOTES.map((x, i) => `<button class="deck" data-n="${i}"><strong>${esc(x.title)}</strong></button>`).join("")}`;
     app.querySelectorAll("[data-n]").forEach(b => b.onclick = () => location.hash = "notes/" + b.dataset.n);
     app.querySelector("#back").onclick = () => location.hash = "";
     return;
